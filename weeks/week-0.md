@@ -2,15 +2,14 @@
 Phase: P1 week 0/4 (reacquire)
 
 ## Focus
-- Easy running at modest volume that I can sustain lifts at
+- Easy running at modest volume that I can sustain lifts
 - No lifting
 - Run every day
-- Double on Friday
 - Track calories to understand how I will gain weight
 
 ## Notes
 - Keep the mileage steady and exercise consistent so slacking off doesn't consume
-- Keep the long run at 24 km so long sustained efforts don't disappear. They will become common place with high volume low frequency running
+- Keep the long run at 24 or more km so long sustained efforts don't disappear. They will become common place with high volume low frequency running
 
 
 ## Daily plan
@@ -35,19 +34,19 @@ Phase: P1 week 0/4 (reacquire)
 ### Friday 11-27
 - Breakfast
 - Cook
-- Purchase body weight scale
 - Work + Lunch
 - Run: 13 km
 - Dinner
 
 ### Saturday 11-28
-- Run: 25 km
+- Run: 28 km
 - Breakfast
 - Lunch
 - Dinner
 
 ### Sunday 11-29
-- Run: 13 km
+- Run: 14 km
 - Breakfast
 - Lunch
+- Purchase body weight scale
 - Dinner
