@@ -13,21 +13,25 @@ pub struct DateRange {
 }
 
 impl DateRange {
-  pub fn new(from: Date, to: Date) -> Result<Self> {
-    ensure!(from <= to, "invalid date range: {from} is after {to}");
-    Ok(Self { from, to })
-  }
+    pub fn new(from: Date, to: Date) -> Result<Self> {
+        ensure!(from <= to, "invalid date range: {from} is after {to}");
+        Ok(Self { from, to })
+    }
 
-  pub fn contains(&self, date: Date) -> bool {
-    self.from <= date && date <= self.to
-  }
+    pub fn contains(&self, date: Date) -> bool {
+        self.from <= date && date <= self.to
+    }
+
+    pub fn days(&self) -> i64 {
+        (self.to - self.from).whole_days() + 1
+    }
 }
 
 pub fn parse_header_date(s: &str) -> Result<Date> {
     Date::parse(s.trim(), format_description!("[year]-[month]-[day]")).with_context(|| format!("parsing date '{}'", s))
 }
 
-pub fn entries_in_range<T>(log_file_path: &Path, date_range: DateRange) -> Result<Vec<T>>
+pub fn entries_in_range<T>(log_file_path: &Path, date_range: &DateRange) -> Result<Vec<T>>
 where T: FromStr<Err = anyhow::Error> + HasDate
 {
     let log_file_content = match std::fs::read_to_string(log_file_path) {

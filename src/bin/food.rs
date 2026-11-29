@@ -7,6 +7,7 @@ use training::{ file_writer, paths, entries };
 use colored::{Color, Colorize};
 use std::collections::BTreeMap;
 
+const BAR_WIDTH: usize = 30;
 
 #[derive(Parser, Debug)]
 #[command(version, about = "Food/calorie logger", long_about = None)]
@@ -186,8 +187,8 @@ fn main() -> Result<()> {
         }
         Commands::Range { from, to } => {
             let range = entries::DateRange::new(from, clamp_to_today(to))?;
-            let entries: Vec<FoodEntry> = entries::entries_in_range(&paths::food_log_path(), range)?;
-            println!("{}", format_food_range(&entries));
+            let entries: Vec<FoodEntry> = entries::entries_in_range(&paths::food_log_path(), &range)?;
+            println!("{}", format_food_range(&entries, range));
             Ok(())
         }
     }
@@ -202,7 +203,7 @@ fn meal_color(meal: &MealType) -> Color {
   }
 }
 
-fn format_food_range(food_entries: &[FoodEntry]) -> String {
+fn format_food_range(food_entries: &[FoodEntry], range: entries::DateRange) -> String {
     if food_entries.is_empty() {
         return "No entries in this range".dimmed().to_string();
     }
@@ -231,8 +232,63 @@ fn format_food_range(food_entries: &[FoodEntry]) -> String {
         lines.push(String::new());
     }
 
-    let avg = grand_total / by_day.len() as i32;
-    lines.push(format!("{} {}  {}", "Total".bold(), format!("{grand_total} kcal").bold().green(), format!("({avg} kcal/day over {} days)", by_day.len()).dimmed()));
-    lines.join("\n")
+ // Averages
+  let logged_days = by_day.len() as i32;
+  let avg_logged = grand_total / logged_days;
+  let avg_calendar = grand_total / range.days() as i32;
+
+  lines.push(format!(
+    "{} {}",
+    "Total".bold(),
+    format!("{grand_total} kcal").bold().green(),
+  ));
+  lines.push(format!(
+    "{} {}  {}",
+    "Average".bold(),
+    format!("{avg_logged} kcal/day").bold().green(),
+    format!("over {logged_days} logged days").dimmed(),
+  ));
+  lines.push(format!(
+    "{} {}  {}",
+    "Average".bold(),
+    format!("{avg_calendar} kcal/day").bold().green(),
+    format!("over {} calendar days", range.days()).dimmed(),
+  ));
+
+  // Bar chart
+  let max_total = by_day
+    .values()
+    .map(|day| day.iter().map(|e| e.kcal).sum::<i32>())
+    .max()
+    .unwrap_or(1)
+    .max(1);
+
+  lines.push(String::new());
+  lines.push(
+    format!(
+      "{} {} {} {}",
+      "Legend:".dimmed(),
+      "Breakfast".yellow(),
+      "Lunch".green(),
+      format!("{} {}", "Dinner".blue(), "Snack".magenta()),
+    ),
+  );
+
+  for (date, day) in &by_day {
+    let day_total: i32 = day.iter().map(|e| e.kcal).sum();
+
+    // One colored segment per entry, in the order they were logged.
+    let bar: String = day
+      .iter()
+      .map(|e| {
+        let len = (e.kcal as f64 * BAR_WIDTH as f64 / max_total as f64).round() as usize;
+        "█".repeat(len).color(meal_color(&e.meal_type)).to_string()
+      })
+      .collect();
+
+    lines.push(format!("{date} {bar} {day_total}"));
+  }
+
+  lines.join("\n")
 
 }
