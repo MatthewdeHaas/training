@@ -4,6 +4,8 @@ use time::{Date, macros::format_description, OffsetDateTime};
 use std::fmt;
 use std::str::FromStr;
 use training::{ file_writer, paths, entries };
+use colored::{Color, Colorize};
+use std::collections::BTreeMap;
 
 
 #[derive(Parser, Debug)]
@@ -30,7 +32,7 @@ enum Commands {
         from: Date,
 
         /// Uses today as the "to" date if blank
-        #[arg(short = 't', long, requires = "from", value_parser = parse_date)]
+        #[arg(short = 't', long, value_parser = parse_date)]
         to: Option<Date>,
     }
 }
@@ -148,12 +150,18 @@ fn parse_date(s: &str) -> Result<Date, time::error::Parse> {
     Date::parse(s, &format)
 }
 
-
 // if `date` is none or greater than today, it returns today
-fn clamp_to_today(date: &Option<Date>) -> Date {
-    let today = OffsetDateTime::now_local().unwrap_or_else(|_| OffsetDateTime::now_utc()).date();
-    date.map_or(today, |d| d.min(today))
+fn clamp_to_today(date: Option<Date>) -> Date {
+      let today = today();
+      date.map_or(today, |d| d.min(today))
 }
+
+pub fn today() -> Date {
+  OffsetDateTime::now_local()
+    .unwrap_or_else(|_| OffsetDateTime::now_utc())
+    .date()
+}
+
 
 fn main() -> Result<()> {
     match Cli::parse().command {
@@ -177,8 +185,54 @@ fn main() -> Result<()> {
             Ok(())
         }
         Commands::Range { from, to } => {
-            println!("Printing calories from {:?} to {:?}", from, clamp_to_today(&to));
+            let range = entries::DateRange::new(from, clamp_to_today(to))?;
+            let entries: Vec<FoodEntry> = entries::entries_in_range(&paths::food_log_path(), range)?;
+            println!("{}", format_food_range(&entries));
             Ok(())
         }
     }
+}
+
+fn meal_color(meal: &MealType) -> Color {
+  match meal {
+    MealType::Breakfast => Color::Yellow,
+    MealType::Lunch => Color::Green,
+    MealType::Dinner => Color::Blue,
+    MealType::Snack => Color::Magenta,
+  }
+}
+
+fn format_food_range(food_entries: &[FoodEntry]) -> String {
+    if food_entries.is_empty() {
+        return "No entries in this range".dimmed().to_string();
+    }
+    
+    let mut by_day: BTreeMap<Date, Vec<&FoodEntry>> = BTreeMap::new();
+    for entry in food_entries {
+        by_day.entry(entry.date).or_default().push(entry); 
+    }
+
+    let name_width = food_entries.iter().map(|e| e.meal_name.chars().count()).max().unwrap_or(0);
+    let mut lines: Vec<String> = Vec::new();
+    let mut grand_total = 0;
+
+    for (date, day) in &by_day {
+        let day_total: i32 = day.iter().map(|e| e.kcal).sum();
+        grand_total += day_total;
+        lines.push(format!("{}  {}", format!("{} {date}", date.weekday()).bold().cyan(), format!("{day_total} kcal").bold()));
+
+        for e in day {
+            let meal = format!("{:<9}", e.meal_type.to_string()).color(meal_color(&e.meal_type)).bold();
+            lines.push(format!("  {meal} {:<name_width$}  {:>5} kcal", e.meal_name, e.kcal));
+            if let Some(details) = &e.details {
+                lines.push(format!("    {}", details.dimmed().italic()));
+            }
+        }
+        lines.push(String::new());
+    }
+
+    let avg = grand_total / by_day.len() as i32;
+    lines.push(format!("{} {}  {}", "Total".bold(), format!("{grand_total} kcal").bold().green(), format!("({avg} kcal/day over {} days)", by_day.len()).dimmed()));
+    lines.join("\n")
+
 }

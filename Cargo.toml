@@ -6,6 +6,7 @@ edition = "2024"
 [dependencies]
 anyhow = "1.0.105"
 clap = { version = "4.6.10", features = ["derive"] }
+colored = "3.1.1"
 fs2 = "0.4.3"
 tempfile = "3.27.0"
 time = { version = "0.3.55", features = ["parsing", "macros", "local-offset", "formatting"] }

@@ -51,8 +51,8 @@ pub fn format_entry(date: &Date, entry_type: impl std::fmt::Display, title: &str
         \n\
         ---\n",
         date,
-        kcal.map(|k| format!("{k} kcal")).unwrap_or_default(),
         entry_type,
+        kcal.map(|k| format!("{k} kcal")).unwrap_or_default(),
         title,
         details.unwrap_or("(No details)")
     )

@@ -15,16 +15,7 @@ struct Cli {
 #[derive(Subcommand, Debug)]
 enum Commands {
     /// Log an activity
-    Add(AddArgs),
-
-    /// See recently logged activities. Defaults to five
-    Recent {
-        #[arg(short = 'n', long)]
-        number_of_activities: Option<i32>
-    },
-
-    /// See what you've logged this week so far
-    Week
+    Add(AddArgs)
 }
 
 #[derive(Args, Debug)]
@@ -130,14 +121,6 @@ fn main() -> Result<()> {
                 details: args.details.or_else(|| file_writer::parse_stdin("Enter details about the session", false)),
             };
             file_writer::add_log_entry(&paths::training_log_path(), &entry.to_markdown())?;
-            Ok(())
-        }
-        Commands::Recent { number_of_activities: _ } => { 
-            println!("Showing the most recent activities...");
-            Ok(())
-        }
-        Commands::Week => {
-            println!("Showing activities for this week..."); 
             Ok(())
         }
     }
