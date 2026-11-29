@@ -43,7 +43,7 @@ where
 
 pub fn format_entry(date: &Date, entry_type: impl std::fmt::Display, title: &str, kcal: Option<i32>, details: Option<&str>) -> String {
     format!(
-        "\n## {} · {}{}\n\
+        "\n## {} · {} · {}\n\
         {}\n\
         \n\
         Details:\n\
@@ -51,7 +51,7 @@ pub fn format_entry(date: &Date, entry_type: impl std::fmt::Display, title: &str
         \n\
         ---\n",
         date,
-        kcal.map(|k| format!(" · {k} kcal")).unwrap_or_default(),
+        kcal.map(|k| format!("{k} kcal")).unwrap_or_default(),
         entry_type,
         title,
         details.unwrap_or("(No details)")
