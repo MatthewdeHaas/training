@@ -20,6 +20,5 @@
 
 ## Micronutrients
 The following are daily doses:
-- Vitamin D: 2500 IU
-- Magnesium Glycinate: 200 mg
+- Vitamin D3 + K2: 2000 IU
 - Creatine: 5 g
