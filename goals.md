@@ -4,14 +4,16 @@
 Both activities must occur at most a week apart
 
 ### Running
-The following will either be done at the St. Patrick's day 5km race, a track, or a treadmill 
-- 5km: 15:59
+- 5km: 15:45
+- 10km: 32:59
 
 ### Lifting
-The following will be done in the same gym session
 - Squat: 365 lbs
 - Bench press: 225 lbs
 - Deadlift: 415 lbs
 
 ## Deadline
-13 March 2027
+I want to hit each of these goals by the end of April 2027. The exact dates are flexible:
+- 10km effort will target the sun run, which will takes place Sunday, April 18, 2026
+- 5km effort will be a paced time trial effort a week or two after Sun Run. It should be completed before the month of April
+- Lifts will be performed in the same gym session. The lift must take place some time in the month of April
