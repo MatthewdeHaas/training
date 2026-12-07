@@ -28,12 +28,17 @@ Phase: P1 week 1/4 (reacquire)
 - Run: 16 km
 
 ### Friday 11-27
-- Lift: Lower (everything)
-- run 8 km
+- Lift: Upper (Pull)
+- run 14 km
 
 ### Saturday 11-28
-- Run: 25 km 
+- Hike: 15 km 
 
 ### Sunday 11-29
-- Lift: Upper (pull)
-- Run: 8 km
+- Run: 20 km
+
+## Retrospective
+- Hike killed the legs/motivation and couldn't make it in the evening for an easy session
+- Still got the long run in which is nice, although quite a bit shorter than normal. Felt very dizzy due to lack of food and water the previous day (as expected)
+- Hike on weekend and very poor sleep Tuesday night allowed only one gym session this week, but glad to at least do one. Pull upper day went well, no glaring problems day one
+- Gonna try introducing some intensity as I am happy to conclude the mileage theory at this point
